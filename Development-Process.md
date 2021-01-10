@@ -15,7 +15,10 @@ Development builds are published on [Artifactory](https://oss.jfrog.org/artifact
 
 ## Branch management
 
-TODO
+For every major Minecraft version, two branches exist:
+
+* `master-[mc-version]`: Latest (potentially unstable) development.
+* `release-[mc-version]`: Latest stable release for that Minecraft version. This is also tagged with all mod releases.
 
 # Issue Management
 
@@ -76,6 +79,9 @@ When installed, a release is made as follows:
 4. Execute `cc-release` (requires [signed commits](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work))
   * This will create a commit, merge changes with `release-[mc-version]`, create a git tag, and push.
   * After this, Travis will automatically take care of the release publication to CurseForge once it builds the new tag.
+
+**WARNING:** when making a first release for a new Minecraft version, make sure that a `release-[mc-version]` branch exists before calling `cc-release`!
+This can be done by executing `git checkout -b release-[mc-version] && git checkout master-[mc-version]`.
 
 # Managing files across all mod repos
 
