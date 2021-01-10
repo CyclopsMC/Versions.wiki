@@ -7,6 +7,15 @@ This mod is therefore a dependency for all other mods.
 
 # Issue Management
 
+## Project boards
+
+* [Maintenance](https://github.com/orgs/CyclopsMC/projects/1): Bugs, questions, performance issues, and others.
+  * Decomposed into on-hold, todo (minor), todo (major)
+* [Features](https://github.com/orgs/CyclopsMC/projects/2): Optional and accepted features.
+
+Issues in the maintenance board are considered more important than those in the features board,
+as we aim to achieve stability over new features.
+
 ## Issue creation
 
 Issues across all Cyclops repos use the same [issue templates](https://github.com/CyclopsMC/CyclopsCore/tree/master-1.16/.github/ISSUE_TEMPLATE):
@@ -35,6 +44,12 @@ If more information is needed from the issue creator, the `more-information-need
 This will cause the issue to be automatically closed after 14 days when no further comments are received.
 
 ## Labels
+
+Issue labels across all repos are identical.
+
+Important to mention is that a label exist for all (major-minor) Minecraft versions (`mc-x.xx`).
+
+New labels can be added and synchronized across all repos via [this tool](https://github.com/CyclopsMC/settings/tree/master/config).
 
 # Management of common files
 
