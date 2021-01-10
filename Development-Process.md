@@ -2,8 +2,20 @@ This page describes the general development process of Cyclops mods
 
 # Mod structure
 
+## Source code
+
+All mods are available open-source on [GitHub under the CyclopsMC organization](https://github.com/CyclopsMC).
+
 In order to reduce code duplication, common code between mods is shared in [CyclopsCore](https://github.com/CyclopsMC/CyclopsCore).
 This mod is therefore a dependency for all other mods.
+
+Releases are published on [CurseForge](https://authors.curseforge.com/dashboard/projects).
+
+Development builds are published on [Artifactory](https://oss.jfrog.org/artifactory/simple/libs-release/org/cyclops/).
+
+## Branch management
+
+TODO
 
 # Issue Management
 
@@ -51,5 +63,20 @@ Important to mention is that a label exist for all (major-minor) Minecraft versi
 
 New labels can be added and synchronized across all repos via [this tool](https://github.com/CyclopsMC/settings/tree/master/config).
 
-# Management of common files
+# Release process
 
+When a release will be made, the CLI tools from [the ReleaseHelpers repo](https://github.com/CyclopsMC/ReleaseHelpers/) should be used.
+
+When installed, a release is made as follows:
+
+1. Navigate to the mod repo on the CLI
+2. Execute `cc-changelog [major|minor|patch]`
+  * This will bump the mod version and create a new changelog file under `resources/changelog/` based on the git log since last release.
+3. Edit the new changelog in `resources/changelog/` (categorize commit messages under the correct strategies)
+4. Execute `cc-release` (requires [signed commits](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work))
+  * This will create a commit, merge changes with `release-[mc-version]`, create a git tag, and push.
+  * After this, Travis will automatically take care of the release publication to CurseForge once it builds the new tag.
+
+# Managing files across all mod repos
+
+When changes need to be made across all repos (e.g. the GitHub issue templates), [git-multi-repo.sh](https://github.com/rubensworks/git-multi-repo.sh/) can be used.
