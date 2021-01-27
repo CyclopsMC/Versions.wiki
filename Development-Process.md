@@ -83,6 +83,11 @@ When installed, a release is made as follows:
 **WARNING:** when making a first release for a new Minecraft version, make sure that a `release-[mc-version]` branch exists before calling `cc-release`!
 This can be done by executing `git checkout -b release-[mc-version] && git checkout master-[mc-version]`.
 
+## Version checker
+
+Every night, Forge update files are auto-generated for CurseForge mods that are mentioned in [this file](https://github.com/CyclopsMC/Versions/blob/master/forge_update/_curseforge_ids.txt).
+This is done using the tool [forge-update-generator.js](https://github.com/CyclopsMC/forge-update-generator.js) via a [scheduled GitHub Action](https://github.com/CyclopsMC/Versions/blob/master/.github/workflows/update-forge-files.yml).
+
 # Managing files across all mod repos
 
 When changes need to be made across all repos (e.g. the GitHub issue templates), [git-multi-repo.sh](https://github.com/rubensworks/git-multi-repo.sh/) can be used.
