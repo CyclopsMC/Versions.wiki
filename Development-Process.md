@@ -11,7 +11,7 @@ This mod is therefore a dependency for all other mods.
 
 Releases are published on [CurseForge](https://authors.curseforge.com/dashboard/projects).
 
-Development builds are published on [Artifactory](https://oss.jfrog.org/artifactory/simple/libs-release/org/cyclops/).
+Development builds are published on [GitHub packages](https://github.com/orgs/CyclopsMC/packages?repo_name=packages).
 
 ## Branch management
 
